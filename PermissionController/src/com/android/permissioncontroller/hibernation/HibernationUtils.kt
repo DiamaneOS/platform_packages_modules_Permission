@@ -34,6 +34,7 @@ private const val LOG_TAG = "HibernationUtils"
 private val HIBERNATION_EXEMPT_SYSTEM_PACKAGES =
     setOf(
         "app.attestation.auditor",
+        "de.diamaneos.auditor",
         "app.grapheneos.apps",
         "app.seamlessupdate.client",
     )
