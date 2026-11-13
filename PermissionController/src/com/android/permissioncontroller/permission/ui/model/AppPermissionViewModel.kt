@@ -1462,6 +1462,10 @@ class AppPermissionViewModel(
         val isPolicyFullyFixedWithGrantedOrNoBkg =
             group.isPolicyFullyFixed && (group.background.isGranted || !group.hasBackgroundGroup)
         if (group.foreground.isSystemFixed || group.background.isSystemFixed) {
+            if (!group.isGranted) {
+                // Fixed by the system as not allowed, so not a permission the device requires.
+                return R.string.permission_summary_enforced_by_policy
+            }
             return R.string.permission_summary_enabled_system_fixed
         } else if (hasAdmin) {
             // Permission is fully controlled by policy and cannot be switched
